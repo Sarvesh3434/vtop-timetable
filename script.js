@@ -1,4 +1,38 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const STUDENTS = {
+    "24bcw7042": {
+      regNo: "24BCW7042",
+      photo: "assets/profile.jpg",
+    },
+    "24mis7113": {
+      regNo: "24MIS7113",
+      photo: "assets/profile-24mis7113.jpg",
+    },
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedId = (params.get("id") || "").trim().toLowerCase();
+  const activeStudent = STUDENTS[requestedId] || STUDENTS["24bcw7042"];
+
+  const headerAvatar = document.querySelector(".header-avatar");
+  const headerRegno = document.querySelector(".header-regno");
+  const dropdownAvatar = document.querySelector(".profile-dropdown-avatar");
+  const dropdownRegno = document.querySelector(".profile-dropdown-regno");
+
+  if (headerAvatar) {
+    headerAvatar.src = activeStudent.photo;
+    headerAvatar.alt = `${activeStudent.regNo} profile photo`;
+  }
+  if (headerRegno) {
+    headerRegno.textContent = `${activeStudent.regNo} (STUDENT)`;
+  }
+  if (dropdownAvatar) {
+    dropdownAvatar.src = activeStudent.photo;
+  }
+  if (dropdownRegno) {
+    dropdownRegno.textContent = `${activeStudent.regNo} (STUDENT)`;
+  }
+
   const sidebarToggle = document.getElementById("sidebarToggle");
   const leftSidebar = document.getElementById("leftSidebar");
 
@@ -84,11 +118,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Profile dropdown button handlers
   loginHistoryBtn.addEventListener("click", () => {
-    alert("Last Login: 24BCW7042 (STUDENT) — Winter Semester 2026-27");
+    alert(`Last Login: ${activeStudent.regNo} (STUDENT) — Winter Semester 2026-27`);
   });
 
   signOutBtn.addEventListener("click", () => {
     closeProfileDropdown();
-    alert("Signed out of VTOP session for 24BCW7042.");
+    alert(`Signed out of VTOP session for ${activeStudent.regNo}.`);
   });
 });
