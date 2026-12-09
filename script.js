@@ -11,8 +11,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const params = new URLSearchParams(window.location.search);
-  const requestedId = (params.get("id") || "").trim().toLowerCase();
-  const activeStudent = STUDENTS[requestedId] || STUDENTS["24bcw7042"];
+  const queryId = (params.get("id") || "").trim().toLowerCase();
+  const pathText = window.location.pathname.toLowerCase();
+  const matchedKey = Object.keys(STUDENTS).find(
+    (key) => key === queryId || pathText.includes(key)
+  );
+  const activeStudent = STUDENTS[matchedKey] || STUDENTS["24bcw7042"];
 
   const headerAvatar = document.querySelector(".header-avatar");
   const headerRegno = document.querySelector(".header-regno");
