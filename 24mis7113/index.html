@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIT-AP - VTOP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Blue Navigation Header -->
+  <header class="vtop-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="sidebarToggle"
+        class="hamburger-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- VIT-AP University Logo -->
+      <a href="#top" class="brand-logo" aria-label="VIT-AP University Home">
+        <svg class="vit-seal" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#ffffff" stroke-width="1.8" />
+          <circle cx="24" cy="24" r="18.5" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="2,1.5" />
+          <path d="M13 20 L24 13 L35 20 L35 28 C35 33 24 37 24 37 C24 37 13 33 13 28 Z" fill="rgba(255,255,255,0.15)" stroke="#ffffff" stroke-width="1.3" />
+          <text x="24" y="25" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="Georgia, serif">VIT</text>
+          <path d="M15 29 Q24 33 33 29" fill="none" stroke="#ffffff" stroke-width="1.1" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">VIT-AP</span>
+          <span class="brand-rule"></span>
+          <span class="brand-sub">UNIVERSITY</span>
+        </span>
+      </a>
+
+      <!-- Header Utility Icons -->
+      <nav class="header-actions" aria-label="Header utilities">
+        <button type="button" class="header-icon-btn" title="Home" aria-label="Home" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="printBtn" class="header-icon-btn" title="Print" aria-label="Print timetable">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="header-icon-btn" title="Favourites" aria-label="Favourites">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+
+        <div class="quick-links-wrap">
+          <button
+            type="button"
+            id="quickLinksBtn"
+            class="quick-links-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Quick Links <span class="caret">&#9662;</span>
+          </button>
+          <div id="quickLinksMenu" class="quick-links-menu" role="menu" hidden>
+            <a href="#subject-details" role="menuitem">Course Registration Details</a>
+            <a href="#weekly-timetable" role="menuitem">Time Table</a>
+            <a href="#top" role="menuitem">Academic Calendar</a>
+            <a href="#top" role="menuitem">Student Attendance</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Top-Right Student Profile Trigger -->
+    <div class="header-right">
+      <button
+        type="button"
+        id="profileToggle"
+        class="profile-trigger"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="profileDropdown"
+      >
+        <img
+          src="assets/profile.jpg"
+          alt="24MIS7113 profile photo"
+          class="header-avatar"
+        />
+        <span class="header-regno">24MIS7113 (STUDENT)</span>
+        <span class="profile-caret" aria-hidden="true">&#9662;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Student Profile Dropdown Panel -->
+  <div
+    id="profileDropdown"
+    class="profile-dropdown"
+    role="dialog"
+    aria-label="Student account menu"
+    hidden
+  >
+    <div class="profile-dropdown-photo-wrap">
+      <img
+        src="assets/profile.jpg"
+        alt="Student profile photograph"
+        class="profile-dropdown-avatar"
+      />
+    </div>
+    <div class="profile-dropdown-regno">24MIS7113 (STUDENT)</div>
+    <div class="profile-dropdown-actions">
+      <button type="button" id="loginHistoryBtn" class="btn-login-history">
+        Login History
+      </button>
+      <button type="button" id="signOutBtn" class="btn-sign-out">
+        Sign out
+      </button>
+    </div>
+  </div>
+
+  <!-- Left Vertical Navigation Sidebar -->
+  <aside id="leftSidebar" class="vtop-sidebar" aria-label="Main navigation">
+    <ul class="sidebar-list">
+      <li class="sidebar-item" title="Contact Us">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/></svg>
+          </span>
+          <span class="sidebar-label">Contact Us</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="My Info">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4V5zm3 9h-2v-2h2v2z"/></svg>
+          </span>
+          <span class="sidebar-label">My Info</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Info Corner">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+          </span>
+          <span class="sidebar-label">Info Corner</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Proctor">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="7" cy="9" r="2.1"/><circle cx="12" cy="7" r="2.1"/><circle cx="17" cy="9" r="2.1"/><circle cx="5.5" cy="14" r="1.8"/><path d="M12 11c-3.1 0-5.5 2.4-5.5 5.2 0 1.6 1.2 2.8 2.8 2.8h5.4c1.6 0 2.8-1.2 2.8-2.8C17.5 13.4 15.1 11 12 11z"/></svg>
+          </span>
+          <span class="sidebar-label">Proctor</span>
+        </a>
+      </li>
+      <li class="sidebar-item active" title="Academics">
+        <a href="#subject-details" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 2h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 15a1 1 0 0 0 0 2h12v-2H6zm2-11h8v2H8V6z"/></svg>
+          </span>
+          <span class="sidebar-label">Academics</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Examinations">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
+          </span>
+          <span class="sidebar-label">Examinations</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Research">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2L2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg>
+          </span>
+          <span class="sidebar-label">Research</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Library">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 2h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 15a1 1 0 0 0 0 2h12v-2H6zm2-11h8v2H8V6z"/></svg>
+          </span>
+          <span class="sidebar-label">Library</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Services">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2L2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6 0v7h4v-7h-4zm7 0v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg>
+          </span>
+          <span class="sidebar-label">Services</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="CDC / Placements">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21 12l-7-3.5V4.5c0-.8-.7-1.5-1.5-1.5S11 3.7 11 4.5v4L4 12v2l7-1.5v5L9 19v1.5l3-1 3 1V19l-2-1.5v-5L21 14v-2z" transform="rotate(90 12 12)"/></svg>
+          </span>
+          <span class="sidebar-label">CDC / Placements</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Bonafide">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.4 2.6 3.5-.7.7 3.5L21 9.8l-1.8 3 1.8 3-2.4 2.4-.7 3.5-3.5-.7L12 22l-2.4-2.6-3.5.7-.7-3.5L3 14.2l1.8-3L3 8.2l2.4-2.4.7-3.5 3.5.7L12 2z"/></svg>
+          </span>
+          <span class="sidebar-label">Bonafide</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Payments">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2 6h20v12H2V6zm2 2v8h16V8H4zm8 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
+          </span>
+          <span class="sidebar-label">Payments</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Hostels">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </span>
+          <span class="sidebar-label">Hostels</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Clubs &amp; Chapters">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/></svg>
+          </span>
+          <span class="sidebar-label">Clubs &amp; Chapters</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Feedback">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 2h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 15a1 1 0 0 0 0 2h12v-2H6zm2-11h8v2H8V6z"/></svg>
+          </span>
+          <span class="sidebar-label">Feedback</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Grievance">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.01-2.55 7.75-6 8.83V4.18z"/></svg>
+          </span>
+          <span class="sidebar-label">Grievance</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="Events &amp; Sports">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+          </span>
+          <span class="sidebar-label">Events &amp; Sports</span>
+        </a>
+      </li>
+      <li class="sidebar-item" title="My Account">
+        <a href="#top" class="sidebar-link">
+          <span class="sidebar-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>
+          </span>
+          <span class="sidebar-label">My Account</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="top" class="vtop-main">
+    <div class="vtop-page-card">
+      <!-- Semester Selection & Note Header -->
+      <section id="subject-details" class="semester-section">
+        <div class="semester-bar">
+          <div class="semester-label-col">
+            <label for="semesterSelect" class="semester-label">Semester</label>
+            <div class="semester-hint">* Only Registered Semester</div>
+          </div>
+          <div class="semester-select-col">
+            <select id="semesterSelect" class="semester-select">
+              <option value="WIN2026-27" selected>Winter Semester 2026-27</option>
+            </select>
+            <div class="semester-note-block">
+              <div class="note-title">Note:</div>
+              <ul class="note-list">
+                <li>
+                  Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is
+                  <span class="status-green">'Registered and Approved'</span> (in regular cases) or
+                  <span class="status-green">'Registered, Invoice Generated, Fees Paid and Approved'</span> (when there is a requirement for course fee payment).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered Semester Subject Details Table -->
+        <div class="table-responsive">
+          <table class="subject-table">
+            <thead>
+              <tr>
+                <th>Sl.No</th>
+                <th>Class<br />Group</th>
+                <th>Course</th>
+                <th class="ltpjc-col">L<br />T<br />P<br />J<br />C</th>
+                <th>Category</th>
+                <th>Course<br />Option</th>
+                <th>Class Nbr</th>
+                <th>Slot -<br />Venue</th>
+                <th>Faculty Details</th>
+                <th>Registered / Updated<br />Date &amp; Time</th>
+                <th>Attendance Date -<br />Type</th>
+                <th>Status &amp; Ref No</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE1005 - Software Engineering<br />
+                  <strong>( Theory Only )</strong>
+                </td>
+                <td class="ltpjc-cell">4 0<br />0 0<br />4.0</td>
+                <td>-</td>
+                <td>Reregistered<br />(CSE1005)</td>
+                <td>AP2026275000151</td>
+                <td>B1+TB1+TBB1 -<br /><br /><strong>422-CB</strong></td>
+                <td>Tauseef Khan -<br /><br /><strong>SCOPE</strong></td>
+                <td>03-Dec-2026 20:27</td>
+                <td>04-Dec-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE1008 - Theory of Computation<br />
+                  <strong>( Theory Only )</strong>
+                </td>
+                <td class="ltpjc-cell">4 0<br />0 0<br />4.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275000207</td>
+                <td>B2+TB2+TBB2 -<br /><br /><strong>G13-CB</strong></td>
+                <td>Radha Mohan Pattanayak -<br /><br /><strong>SCOPE</strong></td>
+                <td>03-Dec-2026 21:59</td>
+                <td>04-Dec-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE2004 - Software Design and Architecture<br />
+                  <strong>( Embedded Theory )</strong>
+                </td>
+                <td class="ltpjc-cell">3 0<br />0 0<br />3.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275002746</td>
+                <td>E1+TE1 -<br /><br /><strong>521-CB</strong></td>
+                <td>Naresh Sammeta -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 09:56</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE2004 - Software Design and Architecture<br />
+                  <strong>( Embedded Project )</strong>
+                </td>
+                <td class="ltpjc-cell">0 0<br />0 2<br />1.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275002747</td>
+                <td>E1+TE1 -<br /><br /><strong>NIL-ONL</strong></td>
+                <td>Naresh Sammeta -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 09:56</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE4004 - Web Technologies<br />
+                  <strong>( Embedded Theory )</strong>
+                </td>
+                <td class="ltpjc-cell">3 0<br />0 0<br />3.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275000780</td>
+                <td>D1+TDD1 -<br /><br /><strong>520-CB</strong></td>
+                <td>Ganji Tejasree -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 10:36</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE4004 - Web Technologies<br />
+                  <strong>( Embedded Lab )</strong>
+                </td>
+                <td class="ltpjc-cell">0 0<br />2 0<br />1.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275000870</td>
+                <td>L31+L32 -<br /><br /><strong>417-CB</strong></td>
+                <td>MITHILESH KUMAR DUBEY -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 09:51</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE4049 - Software Project Management<br />
+                  <strong>( Embedded Theory )</strong>
+                </td>
+                <td class="ltpjc-cell">3 0<br />0 0<br />3.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275001020</td>
+                <td>G1+TG1 -<br /><br /><strong>113-CB</strong></td>
+                <td>THOTA RAMATHULASI -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 10:43</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>General<br />(Semester)</td>
+                <td>
+                  CSE4049 - Software Project Management<br />
+                  <strong>( Embedded Project )</strong>
+                </td>
+                <td class="ltpjc-cell">0 0<br />0 2<br />1.0</td>
+                <td>-</td>
+                <td>Regular</td>
+                <td>AP2026275001021</td>
+                <td>G1+TG1 -<br /><br /><strong>NIL-ONL</strong></td>
+                <td>THOTA RAMATHULASI -<br /><br /><strong>SCOPE</strong></td>
+                <td>02-Nov-2026 10:43</td>
+                <td>03-Nov-2026<br /><strong>- Manual</strong></td>
+                <td class="status-red">Subject to Offering</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Weekly Timetable Section (Below Subject Table) -->
+      <section id="weekly-timetable" class="timetable-section" aria-label="Weekly Timetable">
+        <div class="table-responsive">
+          <table class="timetable-grid">
+            <thead>
+              <!-- THEORY Start / End -->
+              <tr>
+                <th rowspan="2" class="tt-hdr-grey">THEORY</th>
+                <th class="tt-hdr-grey">Start</th>
+                <th class="tt-hdr-theory">08:00</th>
+                <th class="tt-hdr-theory">09:00</th>
+                <th class="tt-hdr-theory">09:01</th>
+                <th class="tt-hdr-theory">10:00</th>
+                <th class="tt-hdr-theory">10:01</th>
+                <th class="tt-hdr-theory">11:00</th>
+                <th class="tt-hdr-theory">11:01</th>
+                <th class="tt-hdr-theory">12:00</th>
+                <th class="tt-hdr-theory">12:01</th>
+                <th class="tt-hdr-theory">-</th>
+                <th class="tt-hdr-theory">Lunch</th>
+                <th class="tt-hdr-theory">14:00</th>
+                <th class="tt-hdr-theory">14:01</th>
+                <th class="tt-hdr-theory">15:00</th>
+                <th class="tt-hdr-theory">15:01</th>
+                <th class="tt-hdr-theory">16:00</th>
+                <th class="tt-hdr-theory">16:01</th>
+                <th class="tt-hdr-theory">17:00</th>
+                <th class="tt-hdr-theory">17:01</th>
+                <th class="tt-hdr-theory">18:00</th>
+                <th class="tt-hdr-theory">-</th>
+              </tr>
+              <tr>
+                <th class="tt-hdr-grey">End</th>
+                <th class="tt-hdr-theory">08:50</th>
+                <th class="tt-hdr-theory">09:50</th>
+                <th class="tt-hdr-theory">09:51</th>
+                <th class="tt-hdr-theory">10:50</th>
+                <th class="tt-hdr-theory">10:51</th>
+                <th class="tt-hdr-theory">11:50</th>
+                <th class="tt-hdr-theory">11:51</th>
+                <th class="tt-hdr-theory">12:50</th>
+                <th class="tt-hdr-theory">12:51</th>
+                <th class="tt-hdr-theory">-</th>
+                <th class="tt-hdr-theory">Lunch</th>
+                <th class="tt-hdr-theory">14:50</th>
+                <th class="tt-hdr-theory">14:51</th>
+                <th class="tt-hdr-theory">15:50</th>
+                <th class="tt-hdr-theory">15:51</th>
+                <th class="tt-hdr-theory">16:50</th>
+                <th class="tt-hdr-theory">16:51</th>
+                <th class="tt-hdr-theory">17:50</th>
+                <th class="tt-hdr-theory">17:51</th>
+                <th class="tt-hdr-theory">18:50</th>
+                <th class="tt-hdr-theory">-</th>
+              </tr>
+              <!-- LAB Start / End -->
+              <tr>
+                <th rowspan="2" class="tt-hdr-grey">LAB</th>
+                <th class="tt-hdr-grey">Start</th>
+                <th class="tt-hdr-lab">08:00</th>
+                <th class="tt-hdr-lab">08:50</th>
+                <th class="tt-hdr-lab">08:51</th>
+                <th class="tt-hdr-lab">09:50</th>
+                <th class="tt-hdr-lab">09:51</th>
+                <th class="tt-hdr-lab">10:40</th>
+                <th class="tt-hdr-lab">10:41</th>
+                <th class="tt-hdr-lab">11:40</th>
+                <th class="tt-hdr-lab">11:41</th>
+                <th class="tt-hdr-lab">12:30</th>
+                <th class="tt-hdr-lab">Lunch</th>
+                <th class="tt-hdr-lab">14:00</th>
+                <th class="tt-hdr-lab">14:01</th>
+                <th class="tt-hdr-lab">14:50</th>
+                <th class="tt-hdr-lab">14:51</th>
+                <th class="tt-hdr-lab">15:50</th>
+                <th class="tt-hdr-lab">15:51</th>
+                <th class="tt-hdr-lab">16:40</th>
+                <th class="tt-hdr-lab">16:41</th>
+                <th class="tt-hdr-lab">17:40</th>
+                <th class="tt-hdr-lab">18:30</th>
+              </tr>
+              <tr>
+                <th class="tt-hdr-grey">End</th>
+                <th class="tt-hdr-lab">08:50</th>
+                <th class="tt-hdr-lab">09:40</th>
+                <th class="tt-hdr-lab">09:41</th>
+                <th class="tt-hdr-lab">10:40</th>
+                <th class="tt-hdr-lab">10:41</th>
+                <th class="tt-hdr-lab">11:30</th>
+                <th class="tt-hdr-lab">11:31</th>
+                <th class="tt-hdr-lab">12:30</th>
+                <th class="tt-hdr-lab">12:31</th>
+                <th class="tt-hdr-lab">13:10</th>
+                <th class="tt-hdr-lab">Lunch</th>
+                <th class="tt-hdr-lab">14:50</th>
+                <th class="tt-hdr-lab">14:51</th>
+                <th class="tt-hdr-lab">15:40</th>
+                <th class="tt-hdr-lab">15:41</th>
+                <th class="tt-hdr-lab">16:40</th>
+                <th class="tt-hdr-lab">16:41</th>
+                <th class="tt-hdr-lab">17:30</th>
+                <th class="tt-hdr-lab">17:31</th>
+                <th class="tt-hdr-lab">18:30</th>
+                <th class="tt-hdr-lab">19:10</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- TUE -->
+              <tr>
+                <td rowspan="2" class="tt-day">TUE</td>
+                <td class="tt-type">THEORY</td>
+                <td class="tt-active">TFF1-<br />STS4006-<br />TH-517-<br />CB-ALL</td>
+                <td class="tt-theory">A1</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-active">B1-<br />CSE1005-<br />TH-422-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">TC1</td>
+                <td class="tt-active">G1-<br />CSE4049-<br />ETH-113-<br />CB-ALL</td>
+                <td class="tt-active">D1-<br />CSE4004-<br />ETH-520-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-theory">D2</td>
+                <td class="tt-theory">A2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">F2</td>
+                <td class="tt-theory">C2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">G2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">B2</td>
+                <td class="tt-theory">E2</td>
+              </tr>
+              <tr>
+                <td class="tt-type">LAB</td>
+                <td class="tt-lab">L1</td>
+                <td class="tt-lab">L2</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L3</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L4</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L5</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L6</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-lab">L31</td>
+                <td class="tt-lab">L32</td>
+                <td class="tt-lab">L33</td>
+                <td class="tt-lab">L34</td>
+                <td class="tt-lab">L35</td>
+                <td class="tt-lab">L36</td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+              </tr>
+
+              <!-- WED -->
+              <tr>
+                <td rowspan="2" class="tt-day">WED</td>
+                <td class="tt-type">THEORY</td>
+                <td class="tt-theory">TGG1</td>
+                <td class="tt-active">D1-<br />CSE4004-<br />ETH-520-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-active">F1-<br />STS4006-<br />TH-517-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-active">E1-<br />CSE2004-<br />ETH-521-<br />CB-ALL</td>
+                <td class="tt-theory">SC2</td>
+                <td class="tt-active">B1-<br />CSE1005-<br />TH-422-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-theory">B2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">E2</td>
+                <td class="tt-theory">A2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">G2</td>
+                <td class="tt-theory">D2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">F2</td>
+                <td class="tt-theory">C2</td>
+              </tr>
+              <tr>
+                <td class="tt-type">LAB</td>
+                <td class="tt-lab">L7</td>
+                <td class="tt-lab">L8</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L9</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L10</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L11</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L12</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-lab">L37</td>
+                <td class="tt-lab">L38</td>
+                <td class="tt-lab">L39</td>
+                <td class="tt-lab">L40</td>
+                <td class="tt-lab">L41</td>
+                <td class="tt-lab">L42</td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+              </tr>
+
+              <!-- THU -->
+              <tr>
+                <td rowspan="2" class="tt-day">THU</td>
+                <td class="tt-type">THEORY</td>
+                <td class="tt-theory">TEE1</td>
+                <td class="tt-active">C1-<br />FRL1005-<br />TH-216-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">TD1</td>
+                <td class="tt-active">TG1-<br />CSE4049-<br />ETH-113-<br />CB-ALL</td>
+                <td class="tt-theory">TAA1</td>
+                <td class="tt-theory">ECS</td>
+                <td class="tt-active">TBB1-<br />CSE1005-<br />TH-422-<br />CB-ALL</td>
+                <td class="tt-theory">CLUB</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">F2</td>
+                <td class="tt-theory">C2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">G2</td>
+                <td class="tt-theory">A2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">E2</td>
+                <td class="tt-theory">B2</td>
+                <td class="tt-theory">D2</td>
+              </tr>
+              <tr>
+                <td class="tt-type">LAB</td>
+                <td class="tt-lab">L13</td>
+                <td class="tt-lab">L14</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L15</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L16</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L17</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L18</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-lab">L43</td>
+                <td class="tt-lab">L44</td>
+                <td class="tt-lab">L45</td>
+                <td class="tt-lab">L46</td>
+                <td class="tt-lab">L47</td>
+                <td class="tt-lab">L48</td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+              </tr>
+
+              <!-- FRI -->
+              <tr>
+                <td rowspan="2" class="tt-day">FRI</td>
+                <td class="tt-type">THEORY</td>
+                <td class="tt-theory">TCC1</td>
+                <td class="tt-active">TB1-<br />CSE1005-<br />TH-422-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">TA1</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-active">F1-<br />STS4006-<br />TH-517-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-active">TE1-<br />CSE2004-<br />ETH-521-<br />CB-ALL</td>
+                <td class="tt-theory">SD2</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-theory">A2</td>
+                <td class="tt-theory">G2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">D2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">B2</td>
+                <td class="tt-theory">F2</td>
+                <td class="tt-theory">C2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">E2</td>
+              </tr>
+              <tr>
+                <td class="tt-type">LAB</td>
+                <td class="tt-lab">L19</td>
+                <td class="tt-lab">L20</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L21</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L22</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L23</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L24</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-lab">L49</td>
+                <td class="tt-lab">L50</td>
+                <td class="tt-lab">L51</td>
+                <td class="tt-lab">L52</td>
+                <td class="tt-lab">L53</td>
+                <td class="tt-lab">L54</td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+              </tr>
+
+              <!-- SAT -->
+              <tr>
+                <td rowspan="2" class="tt-day">SAT</td>
+                <td class="tt-type">THEORY</td>
+                <td class="tt-active">TDD1-<br />CSE4004-<br />ETH-520-<br />CB-ALL</td>
+                <td class="tt-active">E1-<br />CSE2004-<br />ETH-521-<br />CB-ALL</td>
+                <td class="tt-theory">SE2</td>
+                <td class="tt-active">C1-<br />FRL1005-<br />TH-216-<br />CB-ALL</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">TF1</td>
+                <td class="tt-active">G1-<br />CSE4049-<br />ETH-113-<br />CB-ALL</td>
+                <td class="tt-theory">A1</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-theory">-</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-theory">E2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">B2</td>
+                <td class="tt-theory">C2</td>
+                <td class="tt-theory">F2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">A2</td>
+                <td class="tt-theory"></td>
+                <td class="tt-theory">D2</td>
+                <td class="tt-theory">G2</td>
+              </tr>
+              <tr>
+                <td class="tt-type">LAB</td>
+                <td class="tt-lab">L25</td>
+                <td class="tt-lab">L26</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L27</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L28</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L29</td>
+                <td class="tt-lab">--</td>
+                <td class="tt-lab">L30</td>
+                <td class="tt-lunch">Lunch</td>
+                <td class="tt-lab">L55</td>
+                <td class="tt-lab">L56</td>
+                <td class="tt-lab">L57</td>
+                <td class="tt-lab">L58</td>
+                <td class="tt-lab">L59</td>
+                <td class="tt-lab">L60</td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+                <td class="tt-lab"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
